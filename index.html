@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Outfit Changer | AI Shirt Color Editor Online</title>
+
+<meta name="description" content="Free Outfit Changer lets you change shirt colors online instantly. Upload your photo, customize outfit color and download edited image for free.">
+<meta name="keywords" content="outfit changer, shirt color changer, change clothes online, AI outfit editor">
+<meta name="author" content="Free Outfit Changer">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yourusername.github.io/free-outfit-changer/">
+
+<meta property="og:title" content="Free Outfit Changer - Change Shirt Color Online">
+<meta property="og:description" content="Upload your photo and change shirt color instantly for free.">
+<meta property="og:type" content="website">
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888,#5851db,#405de6);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+color:white;
+text-align:center;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+header{
+padding:20px;
+font-size:28px;
+font-weight:bold;
+}
+
+.container{
+background:rgba(0,0,0,0.6);
+width:95%;
+max-width:500px;
+margin:auto;
+padding:20px;
+border-radius:20px;
+box-shadow:0 0 25px rgba(0,0,0,0.6);
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff0080,#7928ca,#2afadf);
+color:white;
+font-weight:bold;
+cursor:pointer;
+margin:10px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 15px white;
+}
+
+input[type="file"], input[type="color"]{
+margin:10px;
+}
+
+canvas{
+max-width:100%;
+margin-top:15px;
+border-radius:15px;
+}
+
+.ad-banner, .mid-ad{
+margin:15px 0;
+padding:15px;
+background:rgba(255,255,255,0.1);
+border-radius:10px;
+}
+
+.social-bar{
+position:fixed;
+bottom:0;
+width:100%;
+background:black;
+padding:8px;
+font-size:14px;
+}
+
+footer{
+margin-top:40px;
+font-size:13px;
+opacity:.8;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,.8);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:#222;
+padding:20px;
+border-radius:15px;
+width:90%;
+max-width:400px;
+}
+
+.close{
+cursor:pointer;
+color:red;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>👕 Free Outfit Changer</header>
+
+<div class="ad-banner">
+Top Native Banner Ad Space
+</div>
+
+<div class="container">
+
+<p>Upload your photo & change shirt color instantly</p>
+
+<input type="file" id="upload" accept="image/*"><br>
+<input type="color" id="colorPicker" value="#ff0000"><br>
+
+<button onclick="changeColor()">Change Color</button>
+<button onclick="downloadImage()">Download</button>
+
+<canvas id="canvas"></canvas>
+
+<div class="mid-ad">
+Middle Native Ad Space
+</div>
+
+</div>
+
+<footer>
+<a href="#" onclick="openModal('about')">About</a> |
+<a href="#" onclick="openModal('privacy')">Privacy Policy</a> |
+<a href="#" onclick="openModal('contact')">Contact</a>
+<br><br>
+© 2026 Free Outfit Changer
+</footer>
+
+<div class="social-bar">
+Social Bar Ads Placement
+</div>
+
+<!-- Modals -->
+
+<div id="about" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('about')">X</span>
+<h3>About</h3>
+<p>Free Outfit Changer is a free online tool to change shirt color instantly.</p>
+</div>
+</div>
+
+<div id="privacy" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('privacy')">X</span>
+<h3>Privacy Policy</h3>
+<p>We do not store or share your uploaded images. Everything works inside your browser.</p>
+</div>
+</div>
+
+<div id="contact" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('contact')">X</span>
+<h3>Contact</h3>
+<p>Email: youremail@example.com</p>
+</div>
+</div>
+
+<script>
+
+let canvas=document.getElementById("canvas");
+let ctx=canvas.getContext("2d");
+let img=new Image();
+
+document.getElementById("upload").addEventListener("change",function(e){
+let reader=new FileReader();
+reader.onload=function(event){
+img.onload=function(){
+canvas.width=img.width;
+canvas.height=img.height;
+ctx.drawImage(img,0,0);
+}
+img.src=event.target.result;
+}
+reader.readAsDataURL(e.target.files[0]);
+});
+
+function changeColor(){
+let imageData=ctx.getImageData(0,0,canvas.width,canvas.height);
+let data=imageData.data;
+let color=document.getElementById("colorPicker").value;
+
+let r=parseInt(color.substr(1,2),16);
+let g=parseInt(color.substr(3,2),16);
+let b=parseInt(color.substr(5,2),16);
+
+for(let i=0;i<data.length;i+=4){
+let avg=(data[i]+data[i+1]+data[i+2])/3;
+if(avg>80 && avg<200){
+data[i]=(data[i]*0.5)+(r*0.5);
+data[i+1]=(data[i+1]*0.5)+(g*0.5);
+data[i+2]=(data[i+2]*0.5)+(b*0.5);
+}
+}
+
+ctx.putImageData(imageData,0,0);
+}
+
+function downloadImage(){
+let link=document.createElement("a");
+link.download="edited_outfit.png";
+link.href=canvas.toDataURL();
+link.click();
+}
+
+function openModal(id){
+document.getElementById(id).style.display="flex";
+}
+
+function closeModal(id){
+document.getElementById(id).style.display="none";
+}
+
+</script>
+
+</body>
+</html>
